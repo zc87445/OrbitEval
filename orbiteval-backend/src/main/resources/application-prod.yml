@@ -1,0 +1,30 @@
+﻿# 线上配置文件
+# @author <a href="https://github.com/zc87445/OrbitEval">OrbitEval Team</a>
+# @from <a href="https://github.com/zc87445/OrbitEval">OrbitEval</a>
+server:
+  port: 8101
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${ORBITEVAL_DB_URL:jdbc:mysql://localhost:3306/ORBITEVAL}
+    username: ${ORBITEVAL_DB_USERNAME:root}
+    password: ${ORBITEVAL_DB_PASSWORD:your_password}
+  redis:
+    database: ${ORBITEVAL_REDIS_DATABASE:1}
+    host: ${ORBITEVAL_REDIS_HOST:localhost}
+    port: ${ORBITEVAL_REDIS_PORT:6379}
+    timeout: 5000
+    password: ${ORBITEVAL_REDIS_PASSWORD:your_password}
+  elasticsearch:
+    uris: ${ORBITEVAL_ES_URIS:http://localhost:9200}
+    username: ${ORBITEVAL_ES_USERNAME:root}
+    password: ${ORBITEVAL_ES_PASSWORD:your_password}
+mybatis-plus:
+  configuration:
+    # 生产环境关闭日志
+    log-impl: ''
+knife4j:
+  basic:
+    enable: true
+    username: ${KNIFE4J_USERNAME:root}
+    password: ${KNIFE4J_PASSWORD:your_password}

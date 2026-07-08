@@ -1,0 +1,15 @@
+# Docker 镜像构建
+# @author <a href="https://github.com/zc87445/OrbitEval">OrbitEval Team</a>
+# @from <a href="https://github.com/zc87445/OrbitEval">OrbitEval</a>
+FROM maven:3.8.6-eclipse-temurin-17-slim as builder
+
+# Copy local code to the container image.
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+
+# Build a release artifact.
+RUN mvn package -DskipTests
+
+# Run the web service on container startup.
+CMD ["java","-jar","/app/target/orbiteval-backend-0.0.1-SNAPSHOT.jar","--spring.profiles.active=prod"]
